@@ -1,0 +1,27 @@
+
+'''
+module load FastQC
+module load BWA
+module load SAMtools
+module load pigz
+module load BCFtools
+'''
+
+# Configuration
+configfile: "config/config.yaml"
+
+# Include common functions and variables
+include: "rules/common.smk"
+
+# Target rule
+rule all:
+    input:
+        get_final_output()
+
+# Include all the rule files
+include: "rules/fastqc.smk"
+include: "rules/mapping.smk"
+include: "rules/variant_calling.smk"
+include: "rules/analysis.smk"
+
+

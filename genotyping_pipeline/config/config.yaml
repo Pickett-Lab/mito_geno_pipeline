@@ -1,0 +1,44 @@
+# Configuration file for genotyping pipeline
+
+
+# Reference genome configuration
+ref:
+  genome: "GRCh38"
+  species: "homo_sapiens"
+  build: "38"
+  sequence: "/mnt/storage/nobackup/proj/spnmmd/Target_seq/Genome_files/human_38/Homo_sapiens.GRCh38.dna.chromosome.MT.fa"
+
+# Input/Output paths
+paths:
+  input: "/mnt/storage/nobackup/proj/spnmmd/Target_seq/Experiment_1/Genotyping"
+  results: "results"  # Relative path from workflow directory
+
+# Sample configuration
+samples:
+  plates: ["Plate1", "Plate2", "Plate3"]
+  reads: ["R1", "R2"]
+  extension: "fastq"
+
+# Tool paths and versions
+tools:
+  #varscan: "/mnt/nfs/home/nlt112/software/VarScan.v2.3.9.jar"
+  varscan: "resources/VarScan.v2.3.9.jar"
+  # Could add other tools here] 
+
+  
+# Tool-specific parameters
+params:
+  varscan:
+    min_coverage: 1
+    min_reads2: 1  
+    min_avg_qual: 1
+    min_var_freq: 0.0001
+  analysis:
+    position: 3243
+
+  fastqc:
+    # FastQC-specific params could go here
+    
+  bwa:
+    threads: 8
+    # BWA-specific params

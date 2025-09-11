@@ -1,0 +1,21 @@
+# Snakemake
+.snakemake/
+*.pyc
+__pycache__/
+
+# System files
+.DS_Store
+._*
+
+# Output and results
+results/
+logs/
+benchmark/
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
